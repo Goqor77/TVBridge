@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+android { namespace 'com.tvbridge.client'; compileSdk 35
+ defaultConfig { applicationId 'com.tvbridge.client'; minSdk 26; targetSdk 34; versionCode 23; versionName '0.9.5' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+// Use the same persistent Android signing key for every published APK.
+def ks = System.getenv('TVB_KEYSTORE')
+if (ks) {
+    android {
+        signingConfigs {
+            release {
+                storeFile file(ks)
+                storePassword System.getenv('TVB_STORE_PASSWORD')
+                keyAlias System.getenv('TVB_KEY_ALIAS')
+                keyPassword System.getenv('TVB_KEY_PASSWORD')
+            }
+        }
+        buildTypes { release { signingConfig signingConfigs.release } }
+    }
+}

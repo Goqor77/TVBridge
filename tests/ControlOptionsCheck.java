@@ -1,0 +1,5 @@
+package com.tvbridge.client;
+public class ControlOptionsCheck {
+ static void check(boolean b){if(!b)throw new AssertionError();}
+ public static void main(String[] args){check(ControlOptions.volume(-2)==0);check(ControlOptions.volume(120)==100);check(ControlOptions.volume(70)==70);int[] rates={5,10,20,35,60,90};for(int i=0;i<rates.length;i++){check(ControlOptions.stepRate(rates[i],1)==rates[Math.min(i+1,5)]);check(ControlOptions.stepRate(rates[i],-1)==rates[Math.max(i-1,0)]);}check(ControlOptions.rateIndex(5)==5);check(ControlOptions.rateIndex(90)==4);check(ControlOptions.nextDead(25)==0);check(ControlOptions.nextDead(12)==15);ControllerStudio c=new ControllerStudio();for(int i=0;i<4;i++){c.slot(i+1,4);c.button(i,4096,true);c.axes(i,1,2,3,4,5,6,7);}c.neutralAll();for(int i=0;i<4;i++){ControllerStudio.State s=c.snapshot(i);check(s.device==i+1&&s.buttons==0&&s.lx==0&&s.ly==0&&s.rx==0&&s.ry==0&&s.lt==0&&s.rt==0&&s.dpad==0);}System.out.println("Control Center options and neutral controller state OK");}
+}

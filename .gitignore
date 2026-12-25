@@ -1,0 +1,15 @@
+﻿*.jks
+*.keystore
+*.pem
+*.pfx
+*.env
+*.apk
+*.exe
+*.zip
+.gradle/
+.idea/
+build/
+local.properties
+keystore.properties
+remote.json
+direct.json
